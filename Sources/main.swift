@@ -142,7 +142,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     guard let button = statusItem.button else { return }
 
-    let icon = NSImage(systemSymbolName: "display", accessibilityDescription: "黑屏")
+    let icon = NSImage(systemSymbolName: "circle.lefthalf.filled", accessibilityDescription: "黑屏")
       ?? NSImage(systemSymbolName: "rectangle.fill", accessibilityDescription: "黑屏")
     icon?.isTemplate = true
     button.image = icon
