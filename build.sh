@@ -12,7 +12,7 @@ rm -rf "$APP_BUNDLE"
 mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
 
 echo "编译 $APP_NAME ..."
-swiftc -O Sources/main.swift -o "$BINARY" -framework Cocoa
+swiftc -O Sources/main.swift Sources/LaunchAtLoginManager.swift -o "$BINARY" -framework Cocoa -framework ServiceManagement
 
 cp Resources/Info.plist "$APP_BUNDLE/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP_BUNDLE/Contents/Resources/AppIcon.icns"

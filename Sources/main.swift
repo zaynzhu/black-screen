@@ -126,6 +126,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private var statusItem: NSStatusItem!
   private var rightClickMonitor: Any?
   private let blackScreen = BlackScreenController()
+  private let launchAtLogin = LaunchAtLoginManager()
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     // 只驻留状态栏，不显示 Dock 图标
@@ -190,6 +191,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     blackItem.target = self
     menu.addItem(blackItem)
 
+    let launchAtLoginItem = NSMenuItem(title: "开机自启", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+    launchAtLoginItem.target = self
+    launchAtLoginItem.state = launchAtLogin.isEnabled ? .on : .off
+    menu.addItem(launchAtLoginItem)
+
     let accessibilityItem: NSMenuItem
     if AXIsProcessTrusted() {
       accessibilityItem = NSMenuItem(title: "可靠 ESC 已启用（辅助功能）", action: nil, keyEquivalent: "")
@@ -217,6 +223,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
   @objc private func showBlackScreen() {
     blackScreen.show()
+  }
+
+  @objc private func toggleLaunchAtLogin() {
+    do {
+      try launchAtLogin.setEnabled(!launchAtLogin.isEnabled)
+    } catch {
+      let alert = NSAlert()
+      alert.alertStyle = .warning
+      alert.messageText = "开机自启设置失败"
+      alert.informativeText = error.localizedDescription
+      alert.addButton(withTitle: "好")
+      alert.runModal()
+    }
   }
 
   @objc private func requestAccessibility() {
