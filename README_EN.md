@@ -41,6 +41,7 @@ One click in the menu bar. A completely black screen.
 - **Focus reclaim** -- If another app steals focus, BlackScreen takes it back so ESC keeps working.
 - **Optional global ESC** -- Grant Accessibility permission to catch ESC even when another app keeps stealing focus.
 - **Right-click menu** -- Start blackout, enable reliable ESC, or quit BlackScreen.
+- **Launch at login** -- Enable or disable it from the right-click menu to start BlackScreen automatically when you log in to macOS.
 - **Zero dependencies, no Dock icon** -- Native Swift/AppKit, menu bar only.
 - **Multi-display ready** -- Creates an overlay per screen; validated on a single display so far.
 
@@ -55,7 +56,7 @@ cd black-screen
 open build/BlackScreen.app
 ```
 
-Click the display icon in the menu bar to black out the screen, then press `ESC` to exit.
+Click the half-filled circle icon in the menu bar to black out the screen, then press `ESC` to exit.
 
 Requires macOS 26 and Swift 6.3 (Xcode Command Line Tools). If `swiftc` is missing, run `xcode-select --install` first.
 
@@ -98,7 +99,7 @@ The build target follows the local Swift SDK; the current build requires macOS 2
 |--------|--------|
 | Left-click the menu bar icon | Every display goes black immediately |
 | `ESC` or `Cmd+Q` | Exit blackout and restore the previous app |
-| Right-click the icon | Menu: start blackout / enable reliable ESC / quit |
+| Right-click the icon | Menu: start blackout / launch at login / enable reliable ESC / quit |
 | Click while blacked out | Consumed by the overlay; does not reach the app below |
 | Press other keys | Ignored by the overlay; no accidental input |
 
@@ -114,6 +115,14 @@ The app will not overwrite an existing position, so manual adjustments are prese
 
 1. Open System Settings → Menu Bar → Allow in Menu Bar and make sure BlackScreen is enabled.
 2. Switch to an app with a short menu, such as Finder, and check again.
+
+### Launch at login (optional)
+
+1. Right-click the menu bar icon.
+2. Choose "Launch at login". When checked, BlackScreen starts automatically when you log in to macOS.
+3. Choose the same item again to disable launch at login.
+
+The checkmark reflects the actual macOS login item status, and an error alert appears if the setting fails. If macOS asks for approval or the setting does not take effect, check BlackScreen under System Settings → General → Login Items & Extensions.
 
 ### Reliable ESC (optional)
 
@@ -172,7 +181,7 @@ One Switch is a paid all-in-one menu bar utility; Screen Clean behavior may vary
 | Permissions | Optional global `ESC` (Accessibility) | ✅ Done |
 | Display | Multi-display validation | 🔄 In Progress |
 | UX | Global hotkey (works without the menu bar icon) | 📋 Planned |
-| UX | Launch at login | 📋 Planned |
+| UX | Launch at login | ✅ Done |
 | Distribution | Developer ID signing + notarization + release build | 📋 Planned |
 
 ---
@@ -222,7 +231,7 @@ The code creates one black overlay per screen, but it has only been validated on
 |-------|-------------|
 | [Quick Start](#-quick-start) | Clone, build, and run |
 | [Installation](#-installation) | Run in place or copy to `/Applications` |
-| [Usage](#-usage) | Basic controls, macOS 26 menu bar, reliable ESC |
+| [Usage](#-usage) | Basic controls, macOS 26 menu bar, launch at login, reliable ESC |
 | [How It Works](#-how-it-works) | Menu bar item, overlay windows, key monitors, cursor hiding |
 | [Comparison](#-comparison) | Differences from One Switch and macOS Display Sleep |
 | [Roadmap](#️-roadmap) | Completed and planned work |
